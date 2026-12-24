@@ -1175,12 +1175,12 @@ img { max-width: 100%; display: block; }
   color: #fff;
   margin: 0;
 }
-.trip-facts > div:last-child { grid-column: 1 / -1; }
+.trip-facts > div:last-child { display: none; }
 
 .trip-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "aside" "main";
+  grid-template-areas: "main" "aside";
   gap: 2.5rem;
 }
 .trip-aside { grid-area: aside; display: flex; flex-direction: column; gap: 1.25rem; }
@@ -1258,7 +1258,7 @@ img { max-width: 100%; display: block; }
 .trip-day p { margin-bottom: 0.5rem; }
 .trip-day-overnight { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin: 0.75rem 0 0; }
 
-.trip-map { margin: 2.5rem 0 0; }
+.trip-map { margin: 1.5rem 0 1.75rem; }
 .trip-map svg {
   width: 100%; height: auto; display: block;
   background: #f7f6f2;
@@ -1356,7 +1356,7 @@ img { max-width: 100%; display: block; }
   .trip-facts > div { padding: 0 2rem; text-align: center; }
   .trip-facts > div + div { border-left: 1px solid rgba(255, 255, 255, 0.3); }
   .trip-facts dd { font-size: 1.5rem; }
-  .trip-facts > div:last-child { grid-column: auto; }
+  .trip-facts > div:last-child { display: flex; }
   .trip-hero-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trip-hero-photos img { height: 380px; }
   .trip-hero-photos img:not(:nth-child(2)) { display: block; }
@@ -1381,3 +1381,39 @@ img { max-width: 100%; display: block; }
   .trip-photos-hint { display: none; }
   .trip-closing .btn { min-width: 320px; }
 }
+
+/* Mobile sticky booking bar: price, dates and Reserve, always one tap away.
+   Slides away while the facts band, booking box or closing CTA is on screen, since those already show it. */
+.book-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  background: var(--ink);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+}
+.book-bar.is-hidden { transform: translateY(110%); }
+.book-bar-info strong {
+  display: block;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #fff;
+}
+.book-bar-info span { font-size: 0.8rem; color: rgba(255, 255, 255, 0.7); }
+.book-bar .btn.book-bar-btn { width: auto; flex-shrink: 0; padding: 0.7rem 1.25rem; background: var(--accent); }
+.book-bar .btn.book-bar-btn:hover { background: var(--accent-hover); }
+body:has(.book-bar) { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 768px) {
+  .book-bar { display: none; } /* desktop keeps the sticky sidebar instead */
+  body:has(.book-bar) { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .book-bar { transition: none; } }
